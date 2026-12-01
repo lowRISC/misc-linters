@@ -5,7 +5,7 @@
 
 # Remember the runfiles dir since this is what paths like "@@LICENCE_CHECKER@@"
 # and "@@CONFIG@@" are relative to once we `cd` elsewhere.
-RUNFILES_DIR="$PWD"
+ORIG_PWD="$PWD"
 
 WORKSPACE="@@WORKSPACE@@"
 
@@ -20,4 +20,4 @@ else
     exit 1
 fi
 
-"${RUNFILES_DIR}/@@LICENCE_CHECKER@@" --config="${RUNFILES_DIR}/@@CONFIG@@" "$@"
+"${ORIG_PWD}/@@LICENCE_CHECKER@@" --config="${ORIG_PWD}/@@CONFIG@@" "$@"
